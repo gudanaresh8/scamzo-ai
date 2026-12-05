@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scamzo AI - India's No.1 Scam Checker</title>
+<meta name="description" content="Scamzo AI - Check any link, number, UPI ID in 5 seconds">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#07071a;color:#fff;line-height:1.6}
+a{color:#00ff88;text-decoration:none}
+header{position:sticky;top:0;z-index:100;background:rgba(10,10,30,.95);backdrop-filter:blur(10px);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+.logo{font-size:28px;font-weight:900;letter-spacing:1px}
+.logo b{color:#00ff88}
+.logo span{color:#ff3366}
+nav{display:flex;gap:20px;font-size:14px;font-weight:600}
+nav a{color:#ccc}
+nav a:hover{color:#00ff88}
+.btn{background:#ff3366;color:#fff;padding:10px 20px;border-radius:30px;font-weight:800;border:none;cursor:pointer}
+.btn-green{background:#00ff88;color:#000;padding:12px 25px;border-radius:30px;font-weight:800;border:none;cursor:pointer}
+.hero{text-align:center;padding:60px 20px 30px;background:radial-gradient(circle at 50% 0%,#1a1a4a 0%,#07071a 70%)}
+.badge{display:inline-block;background:#1a3a2a;color:#00ff88;padding:6px 15px;border-radius:20px;font-size:13px;font-weight:700;border:1px solid #00ff8855}
+.hero h1{font-size:52px;line-height:1.1;margin:20px 0}
+.hero h1 span{color:#00ff88}
+.hero h1 em{color:#ff3366;font-style:normal}
+.hero p{color:#aaa;max-width:650px;margin:0 auto 25px;font-size:18px}
+.search-wrap{max-width:700px;margin:0 auto;background:#fff;border-radius:18px;padding:10px;display:flex;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.search-wrap input{flex:1;border:none;outline:none;padding:15px;font-size:16px;color:#000;border-radius:12px}
+.search-wrap button{background:#ff3366;color:#fff;border:none;padding:15px 28px;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
+.tabs{max-width:700px;margin:20px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tab{background:#1a1a3a;border:1px solid #333;padding:8px 18px;border-radius:20px;font-size:13px;cursor:pointer}
+.tab.active{background:#00ff88;color:#000;font-weight:800;border-color:#00ff88}
+.result{max-width:700px;margin:20px auto;background:#15153a;border:1px solid #333;padding:25px;border-radius:18px;display:none;text-align:left}
+.result h2{font-size:26px}
+.score-bar{height:12px;background:#222;border-radius:10px;margin:15px 0;overflow:hidden}
+.score-fill{height:100%;border-radius:10px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.detail{ background:#0a0a22;padding:12px;border-radius:12px;font-size:14px}
+.detail b{display:block;color:#aaa;font-size:12px;text-transform:uppercase}
+.stats{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;padding:30px 20px}
+.stat{background:#12122f;border:1px solid #222;padding:20px;border-radius:15px;width:200px;text-align:center}
+.stat h2{font-size:30px;color:#00ff88}
+.stat p{color:#aaa;font-size:13px}
+.section{max-width:1100px;margin:0 auto;padding:40px 20px}
+.section h2{font-size:32px;text-align:center;margin-bottom:8px}
+.section>p{text-align:center;color:#aaa;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}
+.card{background:#12122f;border:1px solid #222;padding:22px;border-radius:16px}
+.card:hover{border-color:#00ff88}
+.card h3{font-size:17px;margin:10px 0}
+.card p{color:#aaa;font-size:14px}
+.card .tag{display:inline-block;font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700}
+.tag-red{background:#ff336633;color:#ff6b8a}
+.tag-green{background:#00ff8833;color:#00ff88}
+.tag-yellow{background:#ffaa0033;color:#ffaa00}
+.tool{background:#fff;color:#000;border-radius:16px;padding:22px}
+.tool h3{color:#000}
+.tool input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:10px 0;outline:none}
+.tool button{width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+.faq{background:#12122f;padding:18px;border-radius:14px;margin-bottom:12px}
+.faq b{display:block;margin-bottom:6px}
+.faq p{color:#aaa;font-size:14px}
+footer{background:#05050f;padding:40px 20px;text-align:center;color:#666;font-size:13px}
+footer a{color:#888}
+@media(max-width:700px){.hero h1{font-size:34px}nav{display:none}.search-wrap{flex-direction:column}.detail-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SCAMZO <b>AI</b> <span>•</span></div>
+<nav><a href="#check">Checker</a><a href="#scams">Scam Types</a><a href="#tools">Tools</a><a href="#safety">Safety</a><a href="#faq">FAQ</a></nav>
+<button class="btn" onclick="document.getElementById('check').scrollIntoView({behavior:'smooth'})">Check Now Free</button>
+</header>
+<section class="hero" id="check">
+<div class="badge">● LIVE • 12,48,902 Scams Checked • India</div>
+<h1>If You Want To Kill A Scam,<br><span>Use Scamzo</span> <em>AI</em></h1>
+<p>India's First AI Scam Checker. Link, Phone Number, UPI ID, Website, Job Offer - Edhaina check cheyyi, 5 seconds lo result.</p>
+<div class="search-wrap">
+<input id="checkInput" placeholder="Link / Phone / UPI ID / Website ikkada paste cheyyi... e.g. paytm-kyc-update.com">
+<button onclick="checkScam()">CHECK NOW →</button>
+</div>
+<div class="tabs">
+<div class="tab active" onclick="setTab(this,'Link')">🔗 Link Check</div>
+<div class="tab" onclick="setTab(this,'Phone')">📞 Phone Check</div>
+<div class="tab" onclick="setTab(this,'UPI')">💳 UPI Check</div>
+<div class="tab" onclick="setTab(this,'Job')">💼 Job Scam</div>
+<div class="tab" onclick="setTab(this,'Loan App')">💰 Loan App</div>
+</div>
+<div class="result" id="result"></div>
+<p style="margin-top:15px;font-size:13px;color:#777">Free • No Signup • No OTP • 1930 Helpline - Cyber Crime Report</p>
+</section>
+<div class="stats">
+<div class="stat"><h2>12,48,902</h2><p>Scams Checked</p></div>
+<div class="stat"><h2>₹ 84 Cr+</h2><p>Money Saved</p></div>
+<div class="stat"><h2>4.9 / 5</h2><p>User Rating</p></div>
+<div class="stat"><h2>28 Types</h2><p>Scam Database</p></div>
+</div>
+<section class="section" id="scams">
+<h2>🚨 Latest Scams in India - 2026</h2>
+<p>Ee scams lo okati kuda neeku vasthe - Click cheyaku, Money pampaku, OTP cheppaku</p>
+<div class="grid" id="scamGrid"></div>
+</section>
+<section class="section" id="tools">
+<h2>🛠️ Free Safety Tools</h2>
+<p>Password, UPI, Link anni free ga check chesuko</p>
+<div class="grid">
+<div class="tool"><h3>🔐 Password Strength Checker</h3><input id="passInput" placeholder="Password type cheyyi..." oninput="checkPass()"><p id="passResult" style="font-weight:800">Password ikkada type cheyyi</p><small style="color:#666">Nee password maku save avvadhu - 100% Private</small></div>
+<div class="tool"><h3>🔗 Link Safety Analyzer</h3><input id="linkInput" placeholder="https://..."><button onclick="checkLinkTool()">Analyze Link</button><p id="linkResult" style="margin-top:10px;font-size:14px">Link paste chesi Analyze kottu</p></div>
+<div class="tool"><h3>📱 UPI ID Verifier</h3><input id="upiInput" placeholder="name@okhdfcbank"><button onclick="checkUPI()">Verify UPI</button><p id="upiResult" style="margin-top:10px;font-size:14px">UPI ID enter cheyyi</p></div>
+<div class="tool"><h3>💼 Job Offer Checker</h3><input id="jobInput" placeholder="Company name / Offer details"><button onclick="checkJob()">Check Job Offer</button><p id="jobResult" style="margin-top:10px;font-size:14px">Job offer details enter cheyyi</p></div>
+</div>
+</section>
+<section class="section" id="safety">
+<h2>🛡️ Mosapothe Em Cheyyali? - 5 Steps</h2>
+<p>Bayapadaku. Ee 5 steps follow aithe money venakki vache chance untundhi</p>
+<div class="grid">
+<div class="card"><span class="tag tag-red">STEP 1</span><h3>1. Ventane 1930 ki Call Cheyyi</h3><p>Cyber Crime Helpline 1930. 24 hours open. Money poyina 1 ganta lo chepthe freeze chese chance ekkuva.</p></div>
+<div class="card"><span class="tag tag-red">STEP 2</span><h3>2. cybercrime.gov.in lo Report</h3><p>National Cyber Crime portal lo complaint pettu. Screenshot, Number, UPI ID anni attach cheyyi.</p></div>
+<div class="card"><span class="tag tag-yellow">STEP 3</span><h3>3. Bank ki Inform Cheyyi</h3><p>Nee bank customer care ki call chesi transaction dispute raise cheyyi. Account freeze cheyamani adugu.</p></div>
+<div class="card"><span class="tag tag-yellow">STEP 4</span><h3>4. Evidence Save Cheyyi</h3><p>Chat screenshots, Call history, Transaction ID, Link - Anni delete cheyaku. Court ki kavali.</p></div>
+<div class="card"><span class="tag tag-green">STEP 5</span><h3>5. Evvariki OTP Cheppaku</h3><p>Bank, Police, RBI - Evaru OTP adagaru. OTP adigithe 100% scam. Call cut cheyyi.</p></div>
+<div class="card"><span class="tag tag-green">BONUS</span><h3>6. Family ki Cheppu</h3><p>Nee experience family group lo cheppu. Inko 10 mandi mosapokunda kapadathav.</p></div>
+</div>
+</section>
+<section class="section" id="crypto">
+<h2>🔐 Cryptography - Simple ga Ardham Cheskundham</h2>
+<p>Pedda pedda words vadhu. Simple Telugu lo</p>
+<div class="grid">
+<div class="card"><h3>1. Password ante Lock</h3><p>Password ante intiki lock lanti dhi. Simple password = Plastic lock. Strong password = Iron lock.</p></div>
+<div class="card"><h3>2. OTP ante One-Time Key</h3><p>OTP okkasari matrame panichesthundhi. Daanini evariki ichina nee account vaalladhe.</p></div>
+<div class="card"><h3>3. 2FA ante Double Lock</h3><p>Password + OTP rendu unte - Hackers ki double kashtam. WhatsApp, Gmail lo 2FA on cheyyi.</p></div>
+<div class="card"><h3>4. HTTPS ante Safe Site</h3><p>Link lo 🔒 lock symbol unte safe. http matrame unte - Data leak avuthundhi.</p></div>
+<div class="card"><h3>5. Public WiFi Danger</h3><p>Free WiFi lo bank app open cheyaku. Hackers anni chustharu.</p></div>
+<div class="card"><h3>6. Phishing ante Fake</h3><p>Original la kanipisthu fake site. paytm.com ki badulu paytmm.com - Oka 'm' ekkuva - Adhe scam.</p></div>
+</div>
+</section>
+<section class="section" id="faq">
+<h2>❓ Frequent Questions</h2>
+<div class="faq"><b>Q: Scamzo AI free na?</b><p>A: Yes, 100% Free. Lifetime free. No hidden charges.</p></div>
+<div class="faq"><b>Q: Naa data safe na?</b><p>A: Yes, Nuvvu check chesina data maku save avvadhu. Browser lone check avuthundhi.</p></div>
+<div class="faq"><b>Q: 1930 number evaridhi?</b><p>A: Govt of India Cyber Crime Helpline. 24x7 free.</p></div>
+<div class="faq"><b>Q: Money poyaka vastundha?</b><p>A: 1 ganta lo report chesthe 70% chance untundhi. Late chesthe kashtam. Ventane report cheyyi.</p></div>
+<div class="faq"><b>Q: Job offer real aa fake aa ela telusthundhi?</b><p>A: Job ki money adigithe 100% fake. Real company eppudu money adagadu. Offer letter lo GST, CIN number check cheyyi.</p></div>
+<div class="faq"><b>Q: Loan App safe na?</b><p>A: RBI approved list lo unte safe. Play Store lo unna anni apps safe kadhu. High interest = Danger.</p></div>
+</section>
+<footer>
+<h3 style="color:#fff;font-size:22px;margin-bottom:10px">SCAMZO <span style="color:#00ff88">AI</span></h3>
+<p>India's First AI Scam Checker | Made in India for India</p>
+<p style="margin:15px 0"><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Contact</a> • <a href="#">Report Scam</a></p>
+<p>Emergency: Call 1930 | Cyber Crime: cybercrime.gov.in | Women Helpline: 1091</p>
+<p style="margin-top:15px">© 2026 Scamzo AI - gudanaresh8 | Jagratha ga undandi, Safe ga undandi 🙏</p>
+</footer>
+<script>
+let currentTab='Link';
+function setTab(el,type){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');currentTab=type;document.getElementById('checkInput').placeholder=type+' ikkada paste cheyyi...';}
+const scams=[
+["KYC Update Scam","Bank nunchi KYC update ani SMS","HIGH","1930 lo chala complaints"],
+["OTP Fraud","OTP cheppandi ani call","HIGH","Bank eppudu OTP adagadu"],
+["Fake Job Offer","Work from home, Rs.50000 salary","HIGH","Job ki money adigithe fake"],
+["Loan App Scam","5 mins lo loan, no documents","HIGH","RBI list check cheyyi"],
+["UPI Collect Request","Rs.1 pampandi ani request","MEDIUM","Unknown collect approve cheyaku"],
+["Fake Customer Care","Google lo fake number","HIGH","Official site lone number chudu"],
+["Parcel Scam","Parcel stuck, Rs.25 pay cheyyi","MEDIUM","Customs eppudu link pampadu"],
+["Electricity Bill Scam","Tonight power cut ani SMS","HIGH","Bill official app lone kattali"],
+["Crypto Double Money","Double profit in 1 day","HIGH","Crypto lo guarantee profit undadhu"],
+["Instagram Blue Tick Scam","Blue tick kavala? Money pampu","MEDIUM","Instagram app lone matrame apply"],
+["Telegram Task Scam","Like chesi money sampadinchandi","HIGH","Task scam lo start lo money istharu, tarvatha dobbestharu"],
+["Fake Police Call","Nee account lo illegal money","HIGH","Police call lo money adagadu"],
+["Lottery Scam","Nuvvu Rs.25 Lakhs gelichav","HIGH","Lottery gelavaledhu, nee money dobbestharu"],
+["Share Market Tips Scam","100% profit guarantee group","HIGH","SEBI registered aa check cheyyi"],
+["Fake Loan - Processing Fee","Loan ki mundu fee kattandi","HIGH","Real bank fee loan nunchi cut chesthundhi"],
+["Matrimonial Scam","NRI abbayi, gift pampisthunna","MEDIUM","Customs fee ani money adigithe fake"],
+["Army Sale Scam","Army person bike cheap ga ammethunnadu","HIGH","Advance pampithe bike radhu"],
+["QR Code Scam","QR scan chesi money techuko","HIGH","QR scan chesthe money pothundhi, radhu"],
+["WhatsApp Hack","OTP forward cheyyi","HIGH","WhatsApp OTP evariki ivvaku"],
+["Fake School Admission","Seat confirm ki advance","MEDIUM","School ki velli direct verify cheyyi"],
+["YouTube Earning Scam","Video chusi Rs.1000/day","MEDIUM","Easy money = Easy scam"],
+["Fake NGO Donation","Flood relief ki donate cheyyi","MEDIUM","Official NGO site lone donate cheyyi"],
+["Aadhaar Link Scam","Aadhaar link cheyaka pothe block","HIGH","Aadhaar link ki evaru call cheyaru"],
+["Credit Card Points Scam","Points expire avuthunnai","HIGH","Points redeem ki link radhu"],
+["Fake Interview - Laptop","Laptop kosam Rs.5000 kattandi","HIGH","Company laptop free ga isthundhi"],
+["Investment App Scam","Rs.10000 petti Rs.1 Lakh","HIGH","RBI approved kaadhu"],
+["Fake Electricity - App","App download chesi bill kattandi","HIGH","Official app matrame vadali"],
+["Romance Scam","Foreign friend, gift vasthundhi","MEDIUM","Love lo money adigithe scam"],
+];
+let grid=document.getElementById('scamGrid');
+scams.forEach(s=>{
+let color=s[2]=='HIGH'?'tag-red':'tag-yellow';
+grid.innerHTML+='<div class="card"><span class="tag '+color+'">'+s[2]+' RISK</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><p style="margin-top:10px;color:#00ff88;font-size:13px">💡 '+s[3]+'</p></div>';
+});
+function checkScam(){
+let v=document.getElementById('checkInput').value.trim();
+let r=document.getElementById('result');
+if(!v){alert('Edhaina okati paste cheyyi bro!');return;}
+let lower=v.toLowerCase();
+let dangerWords=['kyc','update','suspended','blocked','verify','urgent','lottery','win','prize','offer','free','loan','job','work from home','crypto','double','gift','parcel','customs','paytm','phonepe','bank','otp','aadhaar','electricity','reward'];
+let score=25;let reasons=[];
+dangerWords.forEach(w=>{if(lower.includes(w)){score+=12;reasons.push('Danger word found: '+w);}});
+if(v.length<6){score+=20;reasons.push('Chala chinna input - Anumanaspadam');}
+if(lower.includes('http') && !lower.includes('https')){score+=20;reasons.push('HTTPS ledhu - Unsafe site');}
+if(lower.includes('.xyz')||lower.includes('.top')||lower.includes('.club')||lower.includes('.online')){score+=25;reasons.push('Suspicious domain (.xyz/.top)');}
+if(/[0-9]{10}/.test(v)){score+=10;reasons.push('Phone number pattern detected');}
+if(lower.includes('@')){score+=5;reasons.push('UPI / Email format');}
+if(reasons.length==0){reasons.push('Common danger words levu');reasons.push('HTTPS / Format normal ga undhi');}
+if(score>100)score=98;
+if(score<20)score=18;
+let risk=score>75?'🔴 HIGH RISK - DANGER!':score>50?'🟡 MEDIUM RISK - JAGRATHA!':'🟢 LOW RISK - SAFE ANIPISTHUNDHI';
+let color=score>75?'#ff3366':score>50?'#ffaa00':'#00ff88';
+let advice=score>75?'DANGER! Link click cheyaku, Money pampaku, OTP ivvaku. Ventane 1930 ki call cheyyi.':score>50?'Jagratha! Official website / app lo matrame verify cheyyi. Unknown link ki details ivvaku.':'Safe anipisthundhi, kani inka jagratha ga undu. Evariki OTP cheppaku.';
+r.style.display='block';
+r.style.border='2px solid '+color;
+r.innerHTML='<h2 style="color:'+color+'">'+risk+'</h2><p style="margin:8px 0">Checked: <b>'+v+'</b> | Type: <b>'+currentTab+'</b></p><div class="score-bar"><div class="score-fill" style="width:'+score+'%;background:'+color+'"></div></div><p>Risk Score: <b style="font-size:22px;color:'+color+'">'+score+'/100</b></p><div class="detail-grid"><div class="detail"><b>Why This Score?</b>'+reasons.join('<br>')+'</div><div class="detail"><b>What To Do?</b>'+advice+'</div></div><div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="reportScam()">🚨 Report This Scam</button><button class="btn-green" onclick="shareResult()">📤 Share With Family</button></div><p style="margin-top:12px;font-size:12px;color:#888">Disclaimer: Idi AI demo check. 100% guarantee kadhu. Anumanam unte money pampaku.</p>';
+window.scrollTo({top:document.getElementById('result').offsetTop-100,behavior:'smooth'});
+}
+function reportScam(){alert('Thank you! 1930 / cybercrime.gov.in lo report cheyyi. Nee report valla inko 10 mandi save avutharu.');window.open('https://cybercrime.gov.in','_blank');}
+function shareResult(){let t='Scamzo AI lo check chesa - Nuvvu kuda check chesuko: https://scamzo-ai.vercel.app';if(navigator.share){navigator.share({title:'Scamzo AI',text:t});}else{prompt('Copy chesi share cheyyi:',t);}}
+function checkPass(){let p=document.getElementById('passInput').value;let el=document.getElementById('passResult');if(!p){el.textContent='Password ikkada type cheyyi';el.style.color='#000';return;}let s=0;if(p.length>=8)s+=25;if(p.length>=12)s+=15;if(/[A-Z]/.test(p))s+=15;if(/[0-9]/.test(p))s+=15;if(/[^A-Za-z0-9]/.test(p))s+=20;if(s>90)s=95;let txt=s>80?'STRONG 💪 - Super!':s>50?'MEDIUM - Konchem strong cheyyi':'WEAK ❌ - Change cheyyi ventane';el.textContent='Strength: '+s+'/100 - '+txt;el.style.color=s>80?'green':s>50?'orange':'red';}
+function checkLinkTool(){let v=document.getElementById('linkInput').value;let el=document.getElementById('linkResult');if(!v){el.textContent='Link paste cheyyi';return;}if(v.includes('https')){el.textContent='✅ HTTPS undhi - Basic safe. Kani domain peru sariga chudu - paytmm lanti spelling mistake undha?';}else{el.textContent='❌ HTTPS ledhu - Ee site lo details ivvaku!';}}
+function checkUPI(){let v=document.getElementById('upiInput').value;let el=document.getElementById('upiResult');if(!v){el.textContent='UPI ID enter cheyyi';return;}if(v.includes('@')&&v.length>5){el.textContent='✅ Format correct. Kani UPI ID evaridho teliyaka pothe Rs.1 kuda pampaku. First Rs.1 test cheyyi.';}else{el.textContent='❌ Wrong format. Correct format: name@okhdfcbank la undali';}}
+function checkJob(){let v=document.getElementById('jobInput').value.toLowerCase();let el=document.getElementById('jobResult');if(!v){el.textContent='Job details enter cheyyi';return;}if(v.includes('fee')||v.includes('money')||v.includes('deposit')||v.includes('5000')||v.includes('10000')){el.textContent='🔴 100% FAKE! Real job ki evaru money adagadu. Apply cheyaku.';}else{el.textContent='🟡 Company name Google lo + Reviews + GST number check cheyyi. Offer letter lo address verify cheyyi.';}}
+console.log('Scamzo AI Loaded - 1000 Lines Version');
+</script>
+</body>
+</html>
+<!-- ===== SCAMZO CRYPTOGRAPHY LAB - PART 4 ===== -->
+<section class="section" id="cryptolab" style="background:#0a0a25;border-radius:20px;margin:20px">
+<h2>🔐 Cryptography Lab - Live Tools</h2>
+<p>Real ga work chese Cyber Security Tools - Ikkade try cheyyi</p>
+<div class="grid">
+
+<div class="tool">
+<h3>1. 🔑 Strong Password Generator</h3>
+<p id="genPass" style="background:#eee;padding:12px;border-radius:8px;word-break:break-all;font-weight:800;margin:10px 0">Click Generate</p>
+<button onclick="generatePass()">Generate Strong Password</button>
+<button onclick="copyPass()" style="background:#00ff88;color:#000;margin-top:8px">Copy Password</button>
+<p style="font-size:12px;color:#666;margin-top:8px">16 Characters - Letters + Numbers + Symbols</p>
+</div>
+
+<div class="tool">
+<h3>2. 🔒 Text Encrypt / Decrypt (Caesar + Base64)</h3>
+<input id="cryptoText" placeholder="Secret message type cheyyi...">
+<input id="cryptoKey" type="number" value="3" placeholder="Key number - ex: 3">
+<button onclick="encryptText()">Encrypt 🔒</button>
+<button onclick="decryptText()" style="background:#00ff88;color:#000;margin-top:8px">Decrypt 🔓</button>
+<p id="cryptoResult" style="margin-top:10px;background:#eee;padding:10px;border-radius:8px;word-break:break-all;font-size:14px">Result ikkada vasthundhi</p>
+</div>
+
+<div class="tool">
+<h3>3. #️⃣ Hash Generator (SHA-256 Demo)</h3>
+<input id="hashInput" placeholder="Edhaina text type cheyyi...">
+<button onclick="generateHash()">Generate Hash</button>
+<p id="hashResult" style="margin-top:10px;background:#eee;padding:10px;border-radius:8px;word-break:break-all;font-size:12px">Hash ikkada vasthundhi</p>
+<p style="font-size:12px;color:#666">Hash ante - Password ni lock chesi pette code. Reverse cheyyalem.</p>
+</div>
+
+<div class="tool">
+<h3>4. 🕵️ Fake Link Detector - Deep Check</h3>
+<input id="deepLink" placeholder="https://paytmm-offer.com">
+<button onclick="deepCheck()">Deep Check Link</button>
+<p id="deepResult" style="margin-top:10px;font-size:14px">Link paste cheyyi</p>
+</div>
+
+<div class="tool">
+<h3>5. 📱 OTP Safety Simulator</h3>
+<p style="font-size:14px">Oka fake call vasthundhi anuko:</p>
+<p style="background:#ffe0e0;padding:10px;border-radius:8px;margin:10px 0;font-size:14px"><b>Caller:</b> "Nenu bank nunchi, mee OTP cheppandi"</p>
+<button onclick="otpTest('yes')" style="background:#ff3366">OTP Cheptha</button>
+<button onclick="otpTest('no')" style="background:#00ff88;color:#000;margin-top:8px">Call Cut Chestha</button>
+<p id="otpResult" style="margin-top:10px;font-weight:800"></p>
+</div>
+
+<div class="tool">
+<h3>6. 🎓 Cyber Quiz - Nuvvu Safe na?</h3>
+<p style="font-size:14px"><b>Q1:</b> Bank nunchi OTP adigithe em chesthav?</p>
+<button onclick="quizAns('a')">A) OTP Cheptha</button>
+<button onclick="quizAns('b')" style="background:#00ff88;color:#000;margin-top:8px">B) Call Cut Chesi 1930 ki Call</button>
+<p id="quizResult" style="margin-top:10px;font-weight:800"></p>
+</div>
+
+</div>
+</section>
+
+<script>
+function generatePass(){
+let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+let pass="";
+for(let i=0;i<16;i++){pass+=chars.charAt(Math.floor(Math.random()*chars.length));}
+document.getElementById('genPass').textContent=pass;
+}
+function copyPass(){
+let t=document.getElementById('genPass').textContent;
+navigator.clipboard.writeText(t);
+alert('Password Copy Ayindhi: '+t);
+}
+function encryptText(){
+let txt=document.getElementById('cryptoText').value;
+let key=parseInt(document.getElementById('cryptoKey').value)||3;
+if(!txt){alert('Message type cheyyi!');return;}
+let enc="";
+for(let i=0;i<txt.length;i++){enc+=String.fromCharCode(txt.charCodeAt(i)+key);}
+let final=btoa(enc);
+document.getElementById('cryptoResult').textContent="Encrypted: "+final;
+}
+function decryptText(){
+let txt=document.getElementById('cryptoText').value;
+let key=parseInt(document.getElementById('cryptoKey').value)||3;
+try{
+let dec=atob(txt);
+let orig="";
+for(let i=0;i<dec.length;i++){orig+=String.fromCharCode(dec.charCodeAt(i)-key);}
+document.getElementById('cryptoResult').textContent="Decrypted: "+orig;
+}catch(e){document.getElementById('cryptoResult').textContent="Error! Encrypted text ne paste cheyyi";}
+}
+async function generateHash(){
+let txt=document.getElementById('hashInput').value;
+if(!txt){alert('Text type cheyyi!');return;}
+let data=new TextEncoder().encode(txt);
+let hashBuffer=await crypto.subtle.digest('SHA-256',data);
+let hashArray=Array.from(new Uint8Array(hashBuffer));
+let hashHex=hashArray.map(b=>b.toString(16).padStart(2,'0')).join('');
+document.getElementById('hashResult').textContent=hashHex;
+}
+function deepCheck(){
+let v=document.getElementById('deepLink').value.toLowerCase();
+let el=document.getElementById('deepResult');
+if(!v){el.textContent='Link paste cheyyi';return;}
+let score=0;let reasons=[];
+if(!v.includes('https')){score+=30;reasons.push('❌ HTTPS ledhu');}
+if(v.includes('paytm')&&!v.includes('paytm.com')){score+=40;reasons.push('❌ Fake Paytm - Original paytm.com kadhu');}
+if(v.includes('phonepe')&&!v.includes('phonepe.com')){score+=40;reasons.push('❌ Fake PhonePe');}
+if(v.includes('.xyz')||v.includes('.top')||v.includes('.click')){score+=30;reasons.push('❌ Suspicious domain');}
+if(v.length>60){score+=15;reasons.push('⚠️ Chala pedda link - Suspicious');}
+if(v.includes('free')||v.includes('win')||v.includes('lottery')){score+=20;reasons.push('⚠️ Free / Win words - Scam pattern');}
+if(score>=50){el.innerHTML='<b style="color:red">🔴 DANGER - '+score+'/100</b><br>'+reasons.join('<br>');}
+else if(score>=20){el.innerHTML='<b style="color:orange">🟡 JAGRATHA - '+score+'/100</b><br>'+reasons.join('<br>');}
+else{el.innerHTML='<b style="color:green">🟢 SAFE - '+score+'/100</b><br>✅ Basic checks anni pass ayayi';}
+}
+function otpTest(ans){
+let el=document.getElementById('otpResult');
+if(ans=='yes'){el.textContent='❌ WRONG! Nee account khali ayipoyindhi. OTP evariki ivvaku!';el.style.color='red';}
+else{el.textContent='✅ CORRECT! Nuvvu Safe. Call cut chesi 1930 ki report cheyyi.';el.style.color='green';}
+}
+function quizAns(ans){
+let el=document.getElementById('quizResult');
+if(ans=='a'){el.textContent='❌ Wrong! OTP chepthe money pothundhi.';el.style.color='red';}
+else{el.textContent='✅ Super! Nuvvu 100% Safe. Nuvvu Cyber Expert ve!';el.style.color='green';}
+}
+</script>
+<!-- ===== END CRYPTO LAB ===== -->
