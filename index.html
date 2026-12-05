@@ -436,6 +436,57 @@ document.addEventListener('click', function(e){
 window.addEventListener('load', function(){ setTimeout(function(){ if(!localStorage.getItem('scamzo_welcomed_v6')){ localStorage.setItem('scamzo_welcomed_v6','1'); scamzoOpenAgent('support'); } },2000); });
 </script>
 <!-- ===== END AI AGENTS PATCH ===== -->
-  
+ <!-- ===== SCAMZO FULL AI ENGINE - 100% ENGLISH ===== -->
+<style>
+#ai-box{position:fixed;bottom:20px;left:16px;right:16px;max-width:480px;margin:auto;background:#fff;border:2px solid #000;border-radius:18px;padding:14px;z-index:10000;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:Arial}
+#ai-box h3{margin:0 0 8px;font-size:17px}
+#ai-input{width:100%;padding:11px;border:1.5px solid #ccc;border-radius:10px;font-size:14px;box-sizing:border-box}
+#ai-btn{width:100%;margin-top:8px;background:#000;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-size:14px}
+#ai-result{margin-top:10px;padding:10px;border-radius:10px;font-size:14px;line-height:1.5;display:none;white-space:pre-line}
+</style>
+
+<div id="ai-box">
+<h3>🤖 SCAMZO AI - Paste Any Message / Link / Number</h3>
+<input id="ai-input" placeholder="Ex: Police video call, OTP, job link, bank message..." />
+<button id="ai-btn" onclick="checkAI()">CHECK WITH AI - Is This Scam?</button>
+<div id="ai-result"></div>
+</div>
+
+<script>
+function checkAI(){
+  let t = document.getElementById("ai-input").value.toLowerCase();
+  let r = document.getElementById("ai-result");
+  r.style.display="block";
+  if(!t){ r.style.background="#fff3cd"; r.innerText="Please paste a message, link or number first."; return; }
+
+  let score=0, reasons=[];
+  // DIGITAL ARREST
+  if(t.includes("police")||t.includes("cbi")||t.includes("ed")||t.includes("arrest")||t.includes("video call")||t.includes("court")||t.includes("aadhaar")&&t.includes("crime")){score+=95; reasons.push("• DIGITAL ARREST PATTERN: Real Police never arrest on video call");}
+  // APK / LINK
+  if(t.includes(".apk")||t.includes("bit.ly")||t.includes("tinyurl")||t.includes("install")||t.includes("update")||t.includes("kyc")&&t.includes("link")){score+=90; reasons.push("• FAKE APK / LINK PATTERN: Do not install apps from links. Only Play Store.");}
+  // OTP / UPI / BANK
+  if(t.includes("otp")||t.includes("upi")||t.includes("pin")||t.includes("account blocked")||t.includes("verify")){score+=85; reasons.push("• OTP / BANK PATTERN: Bank never asks OTP. Never share OTP/PIN.");}
+  // DEEPFAKE INVESTMENT
+  if(t.includes("double")||t.includes("profit")||t.includes("trading")||t.includes("investment")||t.includes("modi")||t.includes("celebrity")||t.includes("1 lakh")||t.includes("guarantee")){score+=88; reasons.push("• DEEPFAKE INVESTMENT PATTERN: High profit + Celebrity video = 99% Fake.");}
+  // JOB / TASK
+  if(t.includes("work from home")||t.includes("task")||t.includes("like")||t.includes("earn")||t.includes("part time")||t.includes("telegram")&&t.includes("job")){score+=82; reasons.push("• JOB/TASK PATTERN: Real job never asks money for tasks.");}
+  // BOSS / ZIP / ANYDESK
+  if(t.includes("boss")||t.includes(".zip")||t.includes("anydesk")||t.includes("teamviewer")||t.includes("screen share")||t.includes("urgent")&&t.includes("transfer")){score+=92; reasons.push("• BOSS / REMOTE ACCESS PATTERN: Never share screen or install AnyDesk for strangers.");}
+  // CUSTOMER CARE
+  if(t.includes("customer care")||t.includes("toll free")||t.includes("refund")){score+=70; reasons.push("• FAKE CUSTOMER CARE: Check number only from official website/app.");}
+
+  if(score>=80){
+    r.style.background="#ffdddd"; r.style.border="1px solid red";
+    r.innerText="🚨 AI VERDICT: HIGH RISK SCAM - "+Math.min(score,99)+"% DANGER\n\n"+reasons.join("\n")+"\n\n✅ WHAT TO DO:\n1. Do NOT reply / Do NOT click\n2. Block this number\n3. If money lost - Call 1930 NOW\n4. Report at cybercrime.gov.in";
+  } else if(score>=40){
+    r.style.background="#fff3cd";
+    r.innerText="⚠️ AI VERDICT: SUSPICIOUS - "+score+"% RISK\n\n"+reasons.join("\n")+"\n\nBe careful. Verify from official source only.";
+  } else {
+    r.style.background="#d4edda";
+    r.innerText="✅ AI VERDICT: LOOKS SAFE - Low Risk\n\nNo scam pattern found. Still, never share OTP/PIN with anyone.";
+  }
+}
+</script>
+<!-- ===== AI END ===== --> 
 </body>
 </html>
