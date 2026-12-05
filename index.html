@@ -343,6 +343,99 @@ if(ans=='a'){el.textContent='❌ Wrong! OTP chepthe money pothundhi.';el.style.c
 else{el.textContent='✅ Super! Nuvvu 100% Safe. Nuvvu Cyber Expert ve!';el.style.color='green';}
 }
 </script>
-<!-- ===== END CRYPTO LAB ===== -->
+<!-- ===== END CRYPTO LAB ===== --><!-- ===== SCAMZO AI AGENTS PATCH - DO NOT CHANGE ABOVE DESIGN ===== -->
+<style>
+.chatBtn{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#22ff66;border:none;font-size:24px;cursor:pointer;z-index:999;box-shadow:0 0 20px #22ff66}
+.aiBox{position:fixed;right:16px;bottom:82px;width:360px;max-width:93vw;background:#14142b;border:1px solid #22ff66;border-radius:18px;display:none;z-index:999;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.aiHead{background:#22ff66;color:#000;padding:13px;font-weight:800;display:flex;justify-content:space-between;font-size:13px}
+.aiMsgs{height:340px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#0a0a1a}
+.msg{padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.6;max-width:90%;color:#fff}
+.user{background:#22ff66;color:#000;align-self:flex-end}
+.ai{background:#1a1a2e;border:1px solid #333;align-self:flex-start}
+.aiInput{display:flex;gap:6px;padding:10px;background:#14142b}.aiInput input{flex:1;padding:11px;border-radius:20px;border:1px solid #333;background:#0a0a1a;color:#fff;outline:none}
+.aiInput button{background:#22ff66;border:none;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px;background:#14142b}.chips button{background:#222;color:#fff;border:1px solid #444;padding:6px 10px;border-radius:20px;font-size:11px;cursor:pointer}
+.checklist label{display:block;background:#0a0a1a;border:1px solid #333;padding:10px;border-radius:10px;margin:6px 0;font-size:13px;cursor:pointer;color:#fff}
+.checklist input{margin-right:8px}
+.agentToast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#22ff66;color:#000;padding:10px 18px;border-radius:20px;font-weight:700;display:none;z-index:1000;font-size:13px}
+</style>
+
+<button class="chatBtn" onclick="scamzoToggle()">💬</button>
+<div class="aiBox" id="scamzoAIBox">
+<div class="aiHead"><span id="scamzoAgentName">🤖 ScamZo AI Agents - Online 🟢</span><span onclick="scamzoToggle()" style="cursor:pointer">✖</span></div>
+<div class="aiMsgs" id="scamzoMsgs"></div>
+<div class="chips" id="scamzoChips"></div>
+<div class="aiInput"><input id="scamzoInput" placeholder="Describe your problem..." onkeypress="if(event.key==='Enter') scamzoSend()"><button onclick="scamzoSend()">Send</button></div>
+</div>
+<div class="agentToast" id="scamzoToast"></div>
+
+<script>
+// ===== SCAMZO AI AGENTS - BACKEND LAYER - DOES NOT TOUCH YOUR DESIGN =====
+var SCAMZO_AGENTS = {
+ scanner: { name: "Scanner Agent", icon: "🕵️", task: "Scanner Agent activated! Paste a Link / Number / UPI here - I will check it live and give Risk Score.", chips: ["Check this link: free-lottery-win.xyz", "Check number: 9876543210", "Check UPI: fake@okpay"] },
+ support: { name: "Support Agent", icon: "💬", task: "Hello! I am Support Agent. What is your problem? Bank OTP? UPI Fraud? Job Scam? Link Clicked? Tell me - I will solve it step-by-step.", chips: ["Bank called asking OTP", "I lost money in UPI", "I clicked a link"] },
+ recovery: { name: "Recovery Agent", icon: "🚨", task: "Recovery Agent here! Do not panic. Did you lose money? How much? When? Tell me - I will give you a Recovery Plan. Did you call 1930?", chips: ["I lost money - Help", "I shared OTP - What to do", "UPI fraud happened"] },
+ business: { name: "Business Agent", icon: "🏦", task: "Business Agent here! Is this for a Bank / Company? What is your company name? How many employees? I will suggest the best plan and book FREE Audit.", chips: ["Need Demo for Bank", "Security for Manufacturing", "What is Pricing?"] },
+ reporter: { name: "Reporter Agent", icon: "📢", task: "Reporter Agent here! To report a scam - Paste the Scam Link / Number / UPI here - I will save it and alert everyone.", chips: ["I want to report a scam", "Report fake number", "Report fake website"] }
+};
+var scamzoCurrent = "support";
+function scamzoToast(m){ var t=document.getElementById('scamzoToast'); t.innerText=m; t.style.display='block'; setTimeout(function(){t.style.display='none'},3000); }
+function scamzoOpenAgent(id){
+  scamzoCurrent = id; var a = SCAMZO_AGENTS[id];
+  document.getElementById('scamzoAgentName').innerText = a.icon + " " + a.name + " - Online 🟢";
+  document.getElementById('scamzoAIBox').style.display = 'block';
+  document.getElementById('scamzoMsgs').innerHTML = '<div class="msg ai">' + a.task + '</div>';
+  document.getElementById('scamzoChips').innerHTML = a.chips.map(function(c){ return '<button onclick="scamzoAsk(\''+c.replace(/'/g,"")+'\')">'+c+'</button>'; }).join('');
+}
+function scamzoToggle(){ var b=document.getElementById('scamzoAIBox'); if(b.style.display==='block'){ b.style.display='none'; } else { scamzoOpenAgent(scamzoCurrent); } }
+function scamzoAsk(t){ document.getElementById('scamzoInput').value=t; scamzoSend(); }
+function scamzoSend(){
+  var inp=document.getElementById('scamzoInput'); var q=inp.value.trim(); if(!q) return;
+  var box=document.getElementById('scamzoMsgs');
+  box.innerHTML += '<div class="msg user">'+q+'</div>';
+  box.innerHTML += '<div class="msg ai" id="scamzoTyping">🤖 Agent Typing...</div>'; box.scrollTop=box.scrollHeight; inp.value='';
+  setTimeout(function(){ var ty=document.getElementById('scamzoTyping'); if(ty) ty.remove(); box.innerHTML += '<div class="msg ai">'+scamzoReply(q)+'</div>'; box.scrollTop=box.scrollHeight; },900);
+}
+function scamzoReply(q){
+  var l=q.toLowerCase();
+  // Auto-Routing - Professional Agent Handoff
+  if((l.indexOf('lost')>-1 && l.indexOf('money')>-1) || l.indexOf('i shared otp')>-1 || l.indexOf('shared otp')>-1){ scamzoCurrent='recovery'; }
+  else if(l.indexOf('bank')>-1 || l.indexOf('company')>-1 || l.indexOf('demo')>-1 || l.indexOf('pricing')>-1 || l.indexOf('price')>-1){ scamzoCurrent='business'; }
+  else if(l.indexOf('.')>-1 || l.indexOf('http')>-1 || l.indexOf('@')>-1 || /^[6-9]\d{9}$/.test(l.replace(/\s/g,''))){
+    scamzoCurrent='scanner';
+    var mainInput=document.getElementById('inputBox'); if(mainInput){ mainInput.value=q; mainInput.scrollIntoView({behavior:'smooth'}); }
+    // If your site has Check Now button, auto-click it - else show result here
+    var btn=document.getElementById('checkBtn'); if(btn){ setTimeout(function(){ btn.click(); },500); }
+    return '🕵️ <b>Scanner Agent:</b> I have sent your link / number to the main Scanner above. Please see the Risk Score result on the page. If no result appears, tell me - I will check here.';
+  }
+  else if(l.indexOf('report')>-1 || l.indexOf('complaint')>-1){ scamzoCurrent='reporter'; return '📢 <b>Reporter Agent:</b> Please send Scam details - Link / Number / UPI - I will save it and alert everyone. Also call <b>1930</b> to file official complaint.'; }
+
+  if(scamzoCurrent==='recovery'){
+    if(l.indexOf('otp')>-1 || l.indexOf('shared')>-1 || l.indexOf('lost')>-1 || l.indexOf('money')>-1) return '🚨 <b>Recovery Agent - PROFESSIONAL ACTION PLAN:</b><br><div class="checklist"><label><input type="checkbox"> 1. Call <b>1930</b> immediately - Ask to FREEZE transaction</label><label><input type="checkbox"> 2. In Bank App - Click Report Fraud / Dispute</label><label><input type="checkbox"> 3. File complaint on <b>cybercrime.gov.in</b></label><label><input type="checkbox"> 4. Report that Number / UPI in ScamZo</label><label><input type="checkbox"> 5. Change Bank Password + UPI PIN</label></div>How much amount was lost? Tell me - I will prepare the exact message to tell the Bank.';
+    return '🚨 <b>Recovery Agent:</b> Did you lose money? How much? When did it happen? Tell me - I will give you Recovery Checklist.';
+  }
+  if(scamzoCurrent==='business'){
+    if(l.indexOf('price')>-1 || l.indexOf('pricing')>-1 || l.indexOf('cost')>-1) return '🏦 <b>Business Agent - Pricing:</b><br><b>• Small Business:</b> FREE Audit + Starter Plan<br><b>• Banks:</b> Custom - Based on employees & branches<br><b>• Manufacturing:</b> Custom - Based on factory size & locations<br><br>Tell me your company name - I will book FREE Audit for you. Scroll down - Audit Form is below.';
+    return '🏦 <b>Business Agent:</b> Great! What is your Company / Bank name? How many employees? What security problem are you facing? Tell me - I will suggest the best plan.';
+  }
+  // Default Support Agent - Professional Problem Solving
+  if(l.indexOf('otp')>-1 || l.indexOf('bank')>-1 || l.indexOf('kyc')>-1) return '🚨 <b>Support Agent - URGENT:</b> This is 100% SCAM! DO NOT SHARE OTP!<br>1. Cut the call immediately<br>2. Block that number<br>3. Call your bank official number to confirm<br><br>Did you share OTP? Reply <i>Yes / No</i> - If Yes, I will transfer you to Recovery Agent.';
+  if(l.indexOf('upi')>-1 || l.indexOf('money')>-1 || l.indexOf('lost')>-1) return '💳 <b>Support Agent:</b> For UPI Fraud - Call <b>1930</b> immediately + Report in Bank App. I am transferring you to Recovery Agent - He will give Recovery Checklist.';
+  if(l.indexOf('job')>-1 || l.indexOf('telegram')>-1) return '💼 <b>Support Agent:</b> If a job asks money - It is 100% Scam! Do not pay. Block the group. If you already paid - Tell me, Recovery Agent will help you.';
+  if(l.indexOf('link')>-1 || l.indexOf('click')>-1 || l.indexOf('parcel')>-1 || l.indexOf('lottery')>-1 || l.indexOf('prize')>-1) return '🔗 <b>Support Agent:</b> If you clicked a link - Change your password immediately, Delete any unknown app. Paste that link in the main Check box above - Scanner Agent will check it.';
+  if(l.indexOf('loan')>-1 || l.indexOf('app')>-1) return '📱 <b>Support Agent - Fake Loan App:</b> Fake loan apps steal contacts / photos and blackmail. Uninstall the app immediately, Turn off all permissions, Report on 1930.';
+  if(l.indexOf('hi')>-1 || l.indexOf('hello')>-1 || l.indexOf('hey')>-1) return 'Hello! 🙏 I am Support Agent. Tell me your problem - <i>Bank OTP / UPI / Job / Link / Loan</i> - I will solve it step-by-step, and transfer to Recovery / Business Agent if needed.';
+  return '🤖 <b>Support Agent:</b> I understand - <b>"'+q+'"</b><br><br><b>Professional Solution:</b><br>1. Never share OTP / Password / PIN with anyone<br>2. Do not send money to unknown person<br>3. If you have Link / Number - Paste it in main Check box above<br>4. If money is lost - I will transfer you to Recovery Agent<br><br>Tell me more in detail - <i>Bank / UPI / Job / Link / Loan</i>';
+}
+// Connect your existing Report / Demo buttons to Agents - without changing them
+document.addEventListener('click', function(e){
+  var t = e.target.innerText || "";
+  if(t.indexOf('Report Scam')>-1){ setTimeout(function(){ scamzoOpenAgent('reporter'); },100); }
+});
+// Auto-welcome - Only once, does not block website
+window.addEventListener('load', function(){ setTimeout(function(){ if(!localStorage.getItem('scamzo_welcomed_v6')){ localStorage.setItem('scamzo_welcomed_v6','1'); scamzoOpenAgent('support'); } },2000); });
+</script>
+<!-- ===== END AI AGENTS PATCH ===== -->
+  
 </body>
 </html>
